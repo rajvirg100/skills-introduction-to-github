@@ -1,0 +1,139 @@
+:root {
+  color-scheme: light;
+  --ink: #1e302a;
+  --muted: #79837d;
+  --green: #2c7855;
+  --green-dark: #215d42;
+  --mint: #e5f1e8;
+  --line: #e9ece8;
+  --paper: #fff;
+  --canvas: #f5f7f4;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell { width: min(100% - 40px, 1040px); margin: 0 auto; }
+.topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e5e9e3; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font: 800 20px "Manrope", sans-serif; letter-spacing: -1px; text-decoration: none; }
+.brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 10px; color: white; background: var(--green); font: 700 21px "Manrope", sans-serif; }
+.saved-note { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.saved-dot { width: 7px; height: 7px; border-radius: 50%; background: #55a376; }
+
+.welcome { padding: 48px 0 30px; }
+.eyebrow { margin: 0 0 9px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1.25px; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { font-family: "Manrope", sans-serif; }
+h1 { margin-bottom: 8px; font-size: clamp(32px, 5vw, 44px); line-height: 1.15; letter-spacing: -2px; }
+h1 span { color: var(--green); }
+.welcome-copy { max-width: 500px; margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+.progress-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+.progress-card, .planner-panel, .goals-panel { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 3px 14px #283d2e08; }
+.progress-card { min-height: 136px; padding: 20px 22px 16px; }
+.progress-heading { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.progress-heading .eyebrow { margin-bottom: 6px; }
+.progress-heading h2 { margin: 0; font-size: 17px; letter-spacing: -.5px; }
+.progress-icon { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 10px; color: var(--green); background: var(--mint); font-size: 18px; }
+.progress-track { height: 6px; overflow: hidden; margin-top: 17px; border-radius: 10px; background: #edf0ec; }
+.progress-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width .25s ease; }
+.yearly-card .progress-track span { background: #d4a956; }
+.progress-foot { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+
+.planner-panel, .goals-panel { padding: 24px; }
+.planner-panel { margin-bottom: 22px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.section-heading .eyebrow { margin-bottom: 5px; }
+.section-heading h2 { margin: 0; font-size: 21px; letter-spacing: -.7px; }
+.section-description { margin: 9px 0 19px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.week-controls { display: flex; align-items: center; gap: 12px; color: #54625b; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.icon-button { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: white; font-size: 17px; }
+.icon-button:hover { border-color: #a6c7b1; background: #f6faf7; }
+.timetable-wrap { overflow-x: auto; }
+.timetable { display: grid; min-width: 680px; grid-template-columns: repeat(7, minmax(84px, 1fr)); gap: 8px; }
+.day-column { min-height: 140px; padding: 11px 8px; border: 1px solid var(--line); border-radius: 9px; background: #fcfdfb; }
+.day-column.is-today { border-color: #9dc4a9; background: #f5faf5; }
+.day-name { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
+.day-date { display: block; margin: 3px 0 11px; font: 700 16px "Manrope", sans-serif; }
+.event-list { display: grid; gap: 6px; }
+.event-card { position: relative; padding: 7px 6px 7px 8px; border-radius: 6px; background: #e8f2ea; }
+.event-card.is-complete { background: #f0f3ef; }
+.event-topline { display: flex; align-items: flex-start; gap: 4px; }
+.event-check { width: 14px; height: 14px; flex: 0 0 14px; margin: 1px 0 0; accent-color: var(--green); }
+.event-title { overflow-wrap: anywhere; color: #31513c; font-size: 10px; font-weight: 600; line-height: 1.35; }
+.is-complete .event-title { color: #7a847d; text-decoration: line-through; }
+.event-time { display: block; margin: 4px 0 0 18px; color: #738579; font-size: 9px; }
+.event-remove { position: absolute; top: 3px; right: 3px; display: grid; width: 17px; height: 17px; place-items: center; padding: 0; border: 0; border-radius: 4px; color: #66776b; background: transparent; font-size: 13px; }
+.event-remove:hover { color: #a33c3c; background: #fff; }
+.empty-day { margin: 0; color: #a4ada6; font-size: 10px; }
+.add-form { display: flex; align-items: center; gap: 9px; margin-top: 16px; }
+.event-form input, .event-form select, .field input { min-width: 0; height: 38px; padding: 0 10px; border: 1px solid #e4e9e3; border-radius: 7px; color: var(--ink); background: #fff; font-size: 12px; }
+.event-form input:focus, .event-form select:focus, .field input:focus { border-color: #78a988; outline: 3px solid #e2f0e5; }
+.event-form #event-title { flex: 1; }
+.event-form select { width: 112px; }
+.event-form input[type="time"] { width: 104px; }
+.time-separator { color: var(--muted); font-size: 11px; }
+.button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; border: 0; border-radius: 7px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.button-primary { color: white; background: var(--green); }
+.button-primary:hover { background: var(--green-dark); }
+.button-secondary { color: var(--green-dark); background: #eaf3ec; }
+.button-secondary:hover { background: #dfeee2; }
+
+.goals-panel { margin-bottom: 30px; }
+.goal-list { display: grid; gap: 10px; }
+.goal-item { padding: 14px; border: 1px solid var(--line); border-radius: 9px; }
+.goal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.goal-title { margin: 0 0 4px; font: 700 14px "Manrope", sans-serif; }
+.goal-date { margin: 0; color: var(--muted); font-size: 10px; }
+.goal-delete { padding: 3px 5px; border: 0; border-radius: 5px; color: #8a928c; background: transparent; font-size: 11px; }
+.goal-delete:hover { color: #a33c3c; background: #fff3f1; }
+.goal-progress-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0 11px; }
+.goal-progress-label { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; color: #67736b; font-size: 10px; }
+.goal-progress-label strong { color: var(--ink); font-weight: 700; }
+.mini-track { height: 5px; overflow: hidden; border-radius: 5px; background: #edf0ec; }
+.mini-track span { display: block; height: 100%; border-radius: inherit; background: #72a982; }
+.goal-cta { min-height: 30px; padding: 0 10px; font-size: 10px; }
+.empty-goals { padding: 20px; border: 1px dashed #dfe6df; border-radius: 9px; color: var(--muted); text-align: center; font-size: 12px; }
+.goal-form { margin-top: 18px; padding-top: 17px; border-top: 1px solid var(--line); }
+.goal-inputs { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.field { display: grid; gap: 6px; color: #68736b; font-size: 10px; font-weight: 600; }
+.field input { width: 100%; }
+.goal-form .button { min-height: 34px; }
+footer { padding: 0 0 28px; color: #929b94; text-align: center; font-size: 10px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+@media (max-width: 720px) {
+  .app-shell { width: min(100% - 28px, 600px); }
+  .welcome { padding-top: 36px; }
+  .progress-grid { gap: 10px; }
+  .progress-card { padding: 16px; }
+  .progress-heading h2 { font-size: 14px; }
+  .planner-panel, .goals-panel { padding: 18px 14px; }
+  .goal-inputs { grid-template-columns: 1fr 1fr; }
+  .field-wide { grid-column: span 2; }
+}
+@media (max-width: 540px) {
+  .topbar { height: 62px; }
+  .saved-note { font-size: 10px; }
+  .welcome { padding: 32px 0 22px; }
+  .welcome-copy { font-size: 12px; }
+  .progress-grid { grid-template-columns: 1fr; }
+  .progress-card { min-height: 120px; }
+  .planner-heading { align-items: flex-start; flex-direction: column; }
+  .week-controls { align-self: stretch; justify-content: space-between; }
+  .section-heading h2 { font-size: 19px; }
+  .event-form { flex-wrap: wrap; }
+  .event-form #event-title { flex: 1 1 100%; }
+  .event-form select { flex: 1; }
+  .event-form input[type="time"] { flex: 1; width: auto; }
+  .event-form .button { flex: 1 1 100%; }
+  .goal-progress-grid { gap: 10px; }
+  .goal-inputs { gap: 8px; }
+  .goal-item { padding: 11px; }
+}
